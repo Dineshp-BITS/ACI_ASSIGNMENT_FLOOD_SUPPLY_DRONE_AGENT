@@ -1,0 +1,19 @@
+# Flood supply drone agent - input file (PS09)
+# Format:
+#   EDGE <node1> <node2> <cost>     (undirected, cost > 0)
+#   START <node>                    (optional - asked at run time if absent)
+#   GOAL <node>                     (optional - asked at run time if absent)
+# Lines beginning with '#' and blank lines are ignored.
+EDGE A B 15
+EDGE A C 10
+EDGE A G 5
+EDGE A D 17
+EDGE B D 12
+EDGE D E 2
+EDGE D F 10
+EDGE D H 4
+EDGE C G 7
+EDGE G H 25
+EDGE H F 11
+START A
+GOAL F
