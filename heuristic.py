@@ -1,14 +1,10 @@
-"""Heuristic values for the flood-supply drone graph.
-
-For each node, the heuristic is the average cost of every simple path from
-that node to the goal. A simple path never visits the same node twice.
-"""
+"""Average-path heuristic calculations for the flood-supply drone graph."""
 
 from collections.abc import Mapping
 
 
 def _average_simple_path_cost(graph, start, goal):
-    """Return the mean cost of simple paths from start to goal."""
+    """Average the costs of all simple routes between two nodes."""
     total_cost = 0.0
     path_count = 0
     visited = {start}
@@ -36,18 +32,11 @@ def _average_simple_path_cost(graph, start, goal):
 
 
 def calculate_heuristics(graph: Mapping, goal: str) -> dict:
-    """Build ``{node: h(node)}`` for an adjacency-dictionary graph.
+    """Calculate an average-path heuristic value for each graph node.
 
-    The graph format matches ``read_input`` in the starter code, for example:
-    ``{"A": {"B": 15.0}, "B": {"A": 15.0}}``.
-
-    The goal has a heuristic of 0. Nodes with no route to the goal get
-    infinity. This average-path heuristic is useful for the assignment's
-    RBFS exercise, but it can overestimate the remaining cost, so it is not
-    guaranteed to make RBFS return an optimal path.
-
-    Path enumeration can take a long time on large, highly connected graphs;
-    the assignment graph is small enough for this straightforward approach.
+    Each value is the sum of all simple path costs to the goal divided by the
+    number of those paths. The goal is 0; unreachable nodes have infinite cost.
+    This average can exceed the cheapest route cost, so it is not admissible.
     """
     if goal not in graph:
         raise ValueError(f"Goal node '{goal}' is not in the graph")
