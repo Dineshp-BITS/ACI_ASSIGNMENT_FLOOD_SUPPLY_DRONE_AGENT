@@ -216,3 +216,21 @@ class RBFS:
             if res:
                 return res, best[0]
             self.show()
+
+# --------------------------------------------------------------------------
+# Hill climbing (used only for the comparative analysis)
+# --------------------------------------------------------------------------
+def hill_climbing(graph, h, start, goal):
+    cur, path, cost, max_b = start, (start,), 0, 0
+    while cur != goal:
+        nbrs = [(h[n], n) for n in graph[cur] if n not in path]
+        max_b = max(max_b, len(nbrs))
+        if not nbrs:
+            return None, max_b
+        hv, nxt = min(nbrs)
+        if hv >= h[cur] and nxt != goal:           # local minimum
+            return None, max_b
+        cost += graph[cur][nxt]
+        path, cur = path + (nxt,), nxt
+    return (''.join(path), cost), max_b
+
